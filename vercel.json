@@ -2,8 +2,8 @@
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "version": 2,
     "framework": null,
-    "buildCommand": "npm run build",
-    "outputDirectory": "public",
+    "buildCommand": "npm run build && rm -rf .vercel-static && mkdir -p .vercel-static && cp -R public/* .vercel-static/ && rm -f .vercel-static/*.php",
+    "outputDirectory": ".vercel-static",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.9.0"
@@ -11,11 +11,12 @@
     },
     "routes": [
         {
-            "src": "/(index\\.php|\\.htaccess)",
-            "dest": "/api/index.php"
+            "src": "/build/(.*)",
+            "dest": "/build/$1"
         },
         {
-            "handle": "filesystem"
+            "src": "/(favicon\\.ico|robots\\.txt)",
+            "dest": "/$1"
         },
         {
             "src": "/(.*)",
